@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Starter Bundle | Jess Dean</title>
+<meta name="description" content="3 simple tools to see what you keep, what you need and what to charge. $27 from Jess Dean.">
+<meta property="og:title" content="The Starter Bundle | Jess Dean">
+<meta property="og:description" content="Stop guessing. Start knowing your numbers. 3 simple tools for $27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0A0A0A; --white:#FFFFFF; --rose:#C83D5B; --rose-deep:#a12e47;
+    --blush:#FBE9EE; --soft:#F3F3F3; --line:rgba(10,10,10,0.12); --line-on-dark:rgba(255,255,255,0.16);
+    --display:'Playfair Display', serif; --body:'Montserrat', sans-serif; --mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{font-family:var(--body); color:var(--black); background:var(--white); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  a:focus-visible{outline:2px solid var(--rose); outline-offset:3px;}
+  .container{max-width:1100px; margin:0 auto; padding:0 1.25rem;}
+  @media(min-width:768px){ .container{padding:0 3rem;} }
+  .eyebrow{font-family:var(--mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--rose);}
+  .accent{color:var(--rose);}
+  section{padding:4.5rem 0;}
+  @media(min-width:768px){ section{padding:6.5rem 0;} }
+  .section-title{font-family:var(--display); font-weight:600; font-size:clamp(1.8rem,4.6vw,3rem); line-height:1.1; margin-top:0.8rem; max-width:20ch;}
+
+  /* nav */
+  #nav{position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem;}
+  @media(min-width:768px){ .nav-inner{padding:1.1rem 3rem;} }
+  .jd-monogram{display:inline-flex; font-family:var(--display); font-weight:700; font-size:1.35rem;}
+  .jd-monogram .d{color:var(--rose); margin-left:-0.32em;}
+  .nav-back{font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;}
+
+  /* buttons */
+  .btn{display:inline-block; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+       background:var(--black); color:var(--white); padding:1rem 1.6rem; transition:background .3s ease; text-align:center;}
+  .btn:hover{background:var(--rose);}
+  .btn.rose{background:var(--rose);}
+  .btn.rose:hover{background:var(--rose-deep);}
+  .btn.soon{background:var(--soft); color:rgba(10,10,10,0.55); pointer-events:none;}
+
+  /* hero */
+  #hero{background:var(--blush); padding-top:4rem;}
+  .hero-title{font-family:var(--display); font-weight:800; font-size:clamp(2.5rem,9vw,5.2rem); line-height:0.98; margin:1.1rem 0 1.3rem; max-width:14ch;}
+  .hero-sub{font-weight:300; font-size:clamp(1rem,2.2vw,1.2rem); max-width:38ch; margin-bottom:2rem;}
+  .hero-sub b{font-weight:600;}
+  .price-tag{font-family:var(--mono); font-size:0.8rem; margin-left:1rem; color:var(--rose-deep);}
+
+  /* familiar */
+  .pain-list{list-style:none; margin-top:2.2rem; display:grid; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .pain-list li{background:var(--white); padding:1.3rem 1.4rem; font-size:1.02rem;}
+  .pain-list li::before{content:'\2715'; color:var(--rose); font-family:var(--mono); margin-right:0.9rem;}
+  .pain-close{margin-top:2rem; font-family:var(--display); font-style:italic; font-size:clamp(1.25rem,2.6vw,1.6rem); max-width:30ch;}
+
+  /* inside */
+  #inside{background:var(--black); color:var(--white);}
+  #inside .section-title{color:var(--white);}
+  .tools{display:grid; gap:1px; background:var(--line-on-dark); margin-top:3rem;}
+  @media(min-width:760px){ .tools{grid-template-columns:repeat(3,1fr);} }
+  .tool{background:var(--black); padding:2.2rem 1.7rem;}
+  .tool-num{font-family:var(--mono); font-size:0.7rem; color:var(--rose);}
+  .tool h3{font-family:var(--display); font-size:1.5rem; margin:0.8rem 0 0.6rem;}
+  .tool p{font-weight:300; font-size:0.95rem; color:rgba(255,255,255,0.78);}
+  .inside-note{margin-top:2rem; font-weight:300; color:rgba(255,255,255,0.7); max-width:52ch;}
+  .inside-note b{color:var(--white); font-weight:600;}
+  .pink-cell{background:#F7C6D3; color:var(--black); padding:0 0.35rem;}
+
+  /* pick */
+  .pick-grid{display:grid; gap:1.25rem; margin-top:3rem;}
+  @media(min-width:760px){ .pick-grid{grid-template-columns:1fr 1fr;} }
+  .pick{border:1px solid var(--line); padding:2.2rem 1.8rem; display:flex; flex-direction:column; gap:1rem;}
+  .pick.beauty{border-color:var(--rose); background:var(--blush);}
+  .pick h3{font-family:var(--display); font-size:1.7rem; line-height:1.15;}
+  .pick .for{font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--rose);}
+  .pick p{font-weight:300;}
+  .pick .price{font-family:var(--display); font-size:2.4rem; font-weight:700;}
+  .pick .btn{margin-top:auto;}
+
+  /* about */
+  #about{background:var(--soft);}
+  .about-copy{max-width:60ch; margin-top:1.6rem; font-weight:300; font-size:clamp(1rem,1.9vw,1.15rem);}
+  .about-copy p + p{margin-top:1rem;}
+
+  /* faq */
+  .faq{margin-top:2.4rem; border-top:1px solid var(--line);}
+  .faq details{border-bottom:1px solid var(--line); padding:1.2rem 0;}
+  .faq summary{cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:1rem;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:'+'; font-family:var(--mono); color:var(--rose);}
+  .faq details[open] summary::after{content:'\2212';}
+  .faq details p{margin-top:0.7rem; font-weight:300; max-width:60ch;}
+
+  /* last call */
+  #last{background:var(--rose); color:var(--white); text-align:center;}
+  #last .section-title{margin:0.8rem auto 2rem; color:var(--white);}
+  #last .eyebrow{color:var(--white); opacity:0.8;}
+  #last .btn{background:var(--white); color:var(--black);}
+  #last .btn:hover{background:var(--black); color:var(--white);}
+
+  footer{padding:2.2rem 0 3rem; font-family:var(--mono); font-size:0.62rem; letter-spacing:0.05em; color:rgba(10,10,10,0.45); text-align:center;}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="jd-monogram" aria-label="Jess Dean home"><span>J</span><span class="d">D</span></a>
+    <a href="index.html" class="nav-back">&larr; JessDean.me</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <p class="eyebrow">Jess Dean &middot; Beauty Brand Architect</p>
+    <h1 class="hero-title">Stop guessing. Start knowing <span class="accent">your numbers.</span></h1>
+    <p class="hero-sub">The Starter Bundle gives you <b>3 simple tools</b> to see what you keep, what you need and what to charge.</p>
+    <a href="#pick" class="btn">Pick Your Bundle</a><span class="price-tag">Just $27</span>
+  </div>
+</section>
+
+<section id="familiar">
+  <div class="container">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2 class="section-title">The work is there. <span class="accent">The money doesn't match.</span></h2>
+    <ul class="pain-list">
+      <li>You're busy, but the money doesn't match.</li>
+      <li>You set your prices by looking at what everybody else charges.</li>
+      <li>You don't know what you made last month, only what's left in the account.</li>
+    </ul>
+    <p class="pain-close">That's not you failing. Nobody showed you the numbers. So let me.</p>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="container">
+    <p class="eyebrow">What's inside</p>
+    <h2 class="section-title">Three tools. <span class="accent">One clear picture.</span></h2>
+    <div class="tools">
+      <div class="tool">
+        <div class="tool-num">01</div>
+        <h3>Expense Tracker</h3>
+        <p>See what you spend, what you make and what you actually keep.</p>
+      </div>
+      <div class="tool">
+        <div class="tool-num">02</div>
+        <h3>Know Your Number</h3>
+        <p>The exact amount you need each month, broken down by week, day and client.</p>
+      </div>
+      <div class="tool">
+        <div class="tool-num">03</div>
+        <h3>The Price Sheet</h3>
+        <p>Price everything from your real costs and time, and see what needs a raise.</p>
+      </div>
+    </div>
+    <p class="inside-note">Type your numbers in the <span class="pink-cell">pink cells</span> and the math is done for you. Each file has a quick <b>How to Use</b> tab so you can start in minutes.</p>
+  </div>
+</section>
+
+<section id="pick">
+  <div class="container">
+    <p class="eyebrow">Pick your bundle</p>
+    <h2 class="section-title">Same tools. <span class="accent">Made for your kind of business.</span></h2>
+    <div class="pick-grid">
+      <div class="pick">
+        <span class="for">For any business</span>
+        <h3>The Starter Bundle</h3>
+        <p>Selling products, services or both. Built for any small business owner who's ready to stop guessing.</p>
+        <div class="price">$27</div>
+        <a class="btn buy" data-bundle="general" href="#">Get the Starter Bundle</a>
+      </div>
+      <div class="pick beauty">
+        <span class="for">For beauty pros</span>
+        <h3>The Beauty Pro Starter Bundle</h3>
+        <p>Stylists, wig makers, braiders, lash and nail techs. Priced by service, broken down by client.</p>
+        <div class="price">$27</div>
+        <a class="btn rose buy" data-bundle="beauty" href="#">Get the Beauty Pro Bundle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="eyebrow">Who's Jess?</p>
+    <h2 class="section-title">I learn stuff, <span class="accent">then I put people on.</span></h2>
+    <div class="about-copy">
+      <p>I'm Jess Dean. Ten years in the wig business, a realtor, an apparel printer and a teacher at heart.</p>
+      <p>This bundle is how I run my own businesses, made simple so you can use it tonight.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <p class="eyebrow">Quick answers</p>
+    <h2 class="section-title">Before you grab it.</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need to be good at math?</summary>
+        <p>No. Type in the pink cells and it does the rest.</p>
+      </details>
+      <details>
+        <summary>How do I get it?</summary>
+        <p>Right after you pay, you land on your download page. Save that page so you can come back anytime.</p>
+      </details>
+      <details>
+        <summary>Which one do I pick?</summary>
+        <p>Do hair, lashes, nails or skin? Get the Beauty Pro version. Anything else? Get the general one.</p>
+      </details>
+      <details>
+        <summary>What if I have a question?</summary>
+        <p>Reach out through the contact form on <a href="index.html#contact-form" class="accent">JessDean.me</a>. I read them.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="last">
+  <div class="container">
+    <p class="eyebrow">Let's make moves</p>
+    <h2 class="section-title">Your numbers are waiting.</h2>
+    <a href="#pick" class="btn">Pick Your Bundle</a>
+  </div>
+</section>
+
+<footer>JESS DEAN &middot; &copy; 2026 Jess Dean. All rights reserved.</footer>
+
+<script>
+  // Paste each Square payment link here once it's made.
+  // While a link is empty, its button shows "Coming January 6".
+  var SQUARE_LINKS = {
+    general: '',
+    beauty: ''
+  };
+  document.querySelectorAll('a.buy').forEach(function(btn){
+    var url = SQUARE_LINKS[btn.dataset.bundle];
+    if(url){
+      btn.href = url;
+    } else {
+      btn.textContent = 'Coming January 6';
+      btn.classList.add('soon');
+      btn.removeAttribute('href');
+      btn.setAttribute('aria-disabled', 'true');
+    }
+  });
+</script>
+</body>
+</html>
